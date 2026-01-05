@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webserv Final Test Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="max-w-4xl w-full bg-white rounded-xl shadow-lg p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Webserv Project Test Suite</h1>
+            <p class="text-gray-600">A comprehensive test page for your C++ HTTP server.</p>
+        </header>
+
+        <!-- Static File & Redirect Tests -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Static File & Redirect Tests</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="/css/style.css" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105 text-center">View CSS File</a>
+                <a href="/old-page" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105 text-center">Test 301 Redirect</a>
+                <a href="/images/" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105 text-center">Test Autoindex</a>
+            </div>
+        </section>
+
+        <!-- File Upload Test -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">File Upload Test</h2>
+            <p class="text-gray-600 mb-4">Test your file upload feature. Files will be uploaded to the `uploads` directory. The browser should redirect to the home page upon success.</p>
+            <form action="/uploads" method="POST" enctype="multipart/form-data" id="uploadForm" class="flex flex-col gap-4">
+                <input type="file" name="fileToUpload" id="fileToUpload" required class="block w-full text-sm text-gray-500
+                    file:mr-4 file:py-2 file:px-4
+                    file:rounded-full file:border-0
+                    file:text-sm file:font-semibold
+                    file:bg-blue-50 file:text-blue-700
+                    hover:file:bg-blue-100">
+                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105">Upload File</button>
+            </form>
+            <div id="uploadMessage" class="mt-4 p-4 rounded-lg text-center font-bold" style="display: none;"></div>
+        </section>
+        
+        <!-- File Deletion Test -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">File Deletion Test</h2>
+            <p class="text-gray-600 mb-4">Enter the exact name of a file from your `uploads` directory to delete it. The browser should report a `204 No Content` status on success.</p>
+            <form id="deleteForm" class="flex flex-col md:flex-row gap-4">
+                <input type="text" id="filenameToDelete" placeholder="e.g., my_file.txt" required class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105">Delete File</button>
+            </form>
+            <div id="deleteMessage" class="mt-4 p-4 rounded-lg text-center font-bold" style="display: none;"></div>
+        </section>
+
+        <!-- CGI Tests -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">CGI Tests</h2>
+            <p class="text-gray-600 mb-4">Test your CGI execution with `GET` and `POST` methods. The server should execute the Python script and return its output as a response.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- GET Test Form -->
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-3">GET Request</h3>
+                    <p class="text-gray-600 mb-4">Enter a query to be sent to the CGI script.</p>
+                    <form action="/cgi-bin/info.py" method="GET" class="flex flex-col gap-4">
+                        <input type="text" name="query" placeholder="Enter your query" required class="px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105">Run GET Test</button>
+                    </form>
+                </div>
+                <!-- POST Test Form -->
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-3">POST Request</h3>
+                    <p class="text-gray-600 mb-4">Enter a message to be sent in the request body.</p>
+                    <form action="/cgi-bin/info.py" method="POST" class="flex flex-col gap-4">
+                        <textarea name="message" rows="4" placeholder="Enter your message here..." required class="px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition-transform transform hover:scale-105">Run POST Test</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-500 text-sm mt-10 border-t pt-6">
+            <p>&copy; 2024 Webserv Project. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // File upload handling with Fetch API
+        document.getElementById('uploadForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const form = event.target;
+            const uploadMessage = document.getElementById('uploadMessage');
+            
+            // Display a loading message
+            uploadMessage.textContent = 'Uploading file...';
+            uploadMessage.style.display = 'block';
+            uploadMessage.classList.remove('bg-red-200', 'text-red-700', 'bg-green-200', 'text-green-700');
+            uploadMessage.classList.add('bg-gray-200', 'text-gray-700');
+
+            fetch(form.action, {
+                method: form.method,
+                body: new FormData(form),
+                redirect: 'follow'
+            })
+            .then(response => {
+                // Check if the upload was successful based on status or redirect
+                if (response.ok || response.status === 303) {
+                    uploadMessage.textContent = 'File uploaded successfully!';
+                    uploadMessage.classList.remove('bg-gray-200', 'text-gray-700', 'bg-red-200', 'text-red-700');
+                    uploadMessage.classList.add('bg-green-200', 'text-green-700');
+                } else {
+                    uploadMessage.textContent = `Upload failed. Status: ${response.status} ${response.statusText || ''}`;
+                    uploadMessage.classList.remove('bg-gray-200', 'text-gray-700', 'bg-green-200', 'text-green-700');
+                    uploadMessage.classList.add('bg-red-200', 'text-red-700');
+                }
+            })
+            .catch(error => {
+                console.error('Network or fetch error:', error);
+                uploadMessage.textContent = 'An error occurred during the upload request.';
+                uploadMessage.classList.remove('bg-gray-200', 'text-gray-700', 'bg-green-200', 'text-green-700');
+                uploadMessage.classList.add('bg-red-200', 'text-red-700');
+            });
+        });
+
+        // File deletion handling with Fetch API
+        document.getElementById('deleteForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const filename = document.getElementById('filenameToDelete').value;
+            const deleteMessage = document.getElementById('deleteMessage');
+            deleteMessage.style.display = 'block';
+
+            if (filename) {
+                const fileUrl = `/uploads/${filename}`;
+                fetch(fileUrl, {
+                    method: 'DELETE'
+                })
+                .then(response => {
+                    if (response.status === 204) {
+                        deleteMessage.textContent = 'File deleted successfully!';
+                        deleteMessage.classList.remove('bg-red-200', 'text-red-700');
+                        deleteMessage.classList.add('bg-green-200', 'text-green-700');
+                    } else if (response.status === 404) {
+                        deleteMessage.textContent = 'Error: File not found!';
+                        deleteMessage.classList.remove('bg-green-200', 'text-green-700');
+                        deleteMessage.classList.add('bg-red-200', 'text-red-700');
+                    } else if (response.status === 403) {
+                        deleteMessage.textContent = 'Error: Permission denied!';
+                        deleteMessage.classList.remove('bg-green-200', 'text-green-700');
+                        deleteMessage.classList.add('bg-red-200', 'text-red-700');
+                    } else {
+                        deleteMessage.textContent = `Deletion failed. Status: ${response.status}`;
+                        deleteMessage.classList.remove('bg-green-200', 'text-green-700');
+                        deleteMessage.classList.add('bg-red-200', 'text-red-700');
+                    }
+                })
+                .catch(error => {
+                    console.error('Network or fetch error:', error);
+                    deleteMessage.textContent = 'An error occurred during the deletion request.';
+                    deleteMessage.classList.remove('bg-green-200', 'text-green-700');
+                    deleteMessage.classList.add('bg-red-200', 'text-red-700');
+                });
+            } else {
+                deleteMessage.textContent = 'Please enter a filename to delete.';
+                deleteMessage.classList.remove('bg-green-200', 'text-green-700');
+                deleteMessage.classList.add('bg-red-200', 'text-red-700');
+            }
+        });
+    </script>
+</body>
+</html>
